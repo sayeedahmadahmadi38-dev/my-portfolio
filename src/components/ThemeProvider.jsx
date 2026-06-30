@@ -5,12 +5,8 @@ const ThemeContext = createContext(undefined)
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark'
-
-    const storedTheme = window.localStorage.getItem('portfolio-theme')
-    if (storedTheme === 'light' || storedTheme === 'dark') {
-      return storedTheme
-    }
-
+    const stored = window.localStorage.getItem('portfolio-theme')
+    if (stored === 'light' || stored === 'dark') return stored
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
 
@@ -24,7 +20,7 @@ export const ThemeProvider = ({ children }) => {
 
   const value = useMemo(() => ({
     theme,
-    toggleTheme: () => setTheme((current) => current === 'dark' ? 'light' : 'dark')
+    toggleTheme: () => setTheme(prev => prev === 'dark' ? 'light' : 'dark')
   }), [theme])
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
@@ -32,10 +28,6 @@ export const ThemeProvider = ({ children }) => {
 
 export const useTheme = () => {
   const context = useContext(ThemeContext)
-
-  if (!context) {
-    throw new Error('useTheme must be used within ThemeProvider')
-  }
-
+  if (!context) throw new Error('useTheme must be used within ThemeProvider')
   return context
 }

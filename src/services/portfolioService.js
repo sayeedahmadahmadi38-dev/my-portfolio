@@ -47,7 +47,7 @@ const normalizeFirestoreError = (error) => {
 export async function loadPortfolioData() {
   try {
     const db = await ensureFirebase()
-    const { addDoc, collection, doc, getDoc, getDocs, orderBy, query, serverTimestamp } = await import('firebase/firestore')
+    const { collection, doc, getDoc, getDocs, orderBy, query } = await import('firebase/firestore')
 
     const profileRef = doc(db, 'profile', 'main')
     const skillsRef = query(collection(db, 'skills'), orderBy('order', 'asc'))

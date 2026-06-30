@@ -53,7 +53,7 @@ export async function changeAdminPassword(newPassword) {
 
 export async function getAdminData() {
   const { db } = await ensureFirebase()
-  const { addDoc, collection, deleteDoc, doc, getDoc, getDocs, orderBy, query, serverTimestamp, setDoc, updateDoc } = await import('firebase/firestore')
+  const { collection, doc, getDoc, getDocs, orderBy, query } = await import('firebase/firestore')
 
   const profileRef = doc(db, 'profile', 'main')
 
