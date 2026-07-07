@@ -340,6 +340,14 @@ const AdminDashboard = () => {
                     <InputField name="profileImage" label="Profile Image URL" value={profile.profileImage} onChange={handleProfileChange} placeholder="/src/assets/profile.png" />
                     <InputField name="heroBadge" label="Hero Badge" value={profile.heroBadge} onChange={handleProfileChange} />
                     <InputField name="footerText" label="Footer Text" value={profile.footerText} onChange={handleProfileChange} />
+                    <InputField name="aboutTitle" label="About Section Title" value={profile.aboutTitle} onChange={handleProfileChange} />
+                    <InputField name="skillsTitle" label="Skills Section Title" value={profile.skillsTitle} onChange={handleProfileChange} />
+                    <InputField name="experienceTitle" label="Experience Section Title" value={profile.experienceTitle} onChange={handleProfileChange} />
+                    <InputField name="educationTitle" label="Education Section Title" value={profile.educationTitle} onChange={handleProfileChange} />
+                    <InputField name="projectsTitle" label="Projects Section Title" value={profile.projectsTitle} onChange={handleProfileChange} />
+                    <InputField name="projectsDescription" label="Projects Description" value={profile.projectsDescription} onChange={handleProfileChange} rows={2} />
+                    <InputField name="contactTitle" label="Contact Section Title" value={profile.contactTitle} onChange={handleProfileChange} />
+                    <InputField name="contactSubtitle" label="Contact Subtitle" value={profile.contactSubtitle} onChange={handleProfileChange} />
                   </div>
 
                   <div className="rounded-xl border border-slate-200/50 bg-slate-50/50 p-4 dark:border-slate-700/50 dark:bg-slate-800/35">
